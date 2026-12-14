@@ -1,4 +1,13 @@
-# Tiny Maze: BFS shortest 4-direction path S->E per maze, -1 if none.
+# Tiny Maze solver, fewest-Python entry.
+# Input: first line T mazes; each maze starts with "R C" then R rows.
+# Cells: '#' wall, '.' open, 'S' start, 'E' exit.
+# Output: one shortest-path step count per maze, -1 when unreachable.
+# Method: breadth-first search over the 4-neighbour grid graph.
+# BFS layers expand by distance, so first arrival at E is optimal.
+# The seen set marks cells on enqueue, keeping work linear in cells.
+# Distance rides in the queue tuple, avoiding a separate dist grid.
+# File mode mirrors the harness: /input/*.in -> /output/*.out.
+# With no input files it falls back to stdin -> stdout for testing.
 # BFS on unweighted grid gives exact step count; visited set bounds work.
 # Reads /input/<id>.in -> /output/<id>.out, stdin/stdout fallback.
 import sys,glob,os
